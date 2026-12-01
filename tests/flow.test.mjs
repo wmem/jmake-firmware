@@ -24,7 +24,7 @@ async function fixture(extra='') {
  target('package',{profiles:{raw:{},packed:{}},resolve(ctx){const r=fw.upgradeRule({input:'app.bin',output:ctx.paths.targetDir+'/fw.bin',compression:ctx.profile==='raw'?'raw':'lz4'},{projectDir:project});return {outputs:r.outputs,artifacts:{primary:r.outputs[0]},rules:[r]}}});
  target('marker',{default:false,outputs:['build/marker'],rules:[{outputs:['build/marker'],command:[process.execPath,'-e',"require('fs').writeFileSync('build/marker','ok')"]}]});
  task('api',ctx=>fw.makeUpgrade({input:'app.bin',output:'build/api/fw.bin',compression:'lz4',jobs:2},ctx));
- task('inplace',async ctx=>{await ctx.managed([{inputs:['raw.bin'],outputs:['build/inplace/app.bin'],command:['cp','raw.bin','build/inplace/app.bin']}],{jobs:2,owner:'initial-raw'});return fw.fillRunHeader({input:'build/inplace/app.bin',output:'build/inplace/app.bin',info:{version:2,addr:0x08004000,identifier:'GOLDEN',platform:'KY3133_B00;TEST'},headerCapacity:128,jobs:2},ctx)});
+ task('inplace',ctx=>fw.fillRunHeader({input:'build/inplace/app.bin',output:'build/inplace/app.bin',info:{version:2,addr:0x08004000,identifier:'GOLDEN',platform:'KY3133_B00;TEST'},headerCapacity:128,jobs:2},ctx));
  ${extra}
  };`);
  success(await run(dir,['install','--json']));return dir;
@@ -37,6 +37,7 @@ test('FW4 installed Command/API/Rule share algorithms and lock; help/inspect do 
  const command=JSON.parse(success(await run(dir,['firmware','release','--json'])).stdout);assert.equal(command.kind,'upgrade');assert.equal(command.graph.status,'success');assert.ok(command.restoredCrcValid);await assert.rejects(fs.access(path.join(dir,'events')));
  const api=JSON.parse(success(await run(dir,['api','--json'])).stdout);assert.equal(api.graph.status,'success');assert.deepEqual(await fs.readFile(api.path),await fs.readFile(command.path));
  const inspected=JSON.parse(success(await run(dir,['firmware','inspect','build/release/fw.bin','--json'])).stdout);assert.ok(inspected.restoredCrcValid);await assert.rejects(fs.access(path.join(dir,'events')));
+ await write(dir,'build/inplace/app.bin',await golden('new.raw'));
  const inplace=JSON.parse(success(await run(dir,['inplace','--json'])).stdout);assert.equal(inplace.header.version,2);assert.deepEqual(await fs.readFile(inplace.path),await golden('new.bin'));
  const before=(await fs.stat(command.path,{bigint:true})).mtimeNs;success(await run(dir,['firmware','release','--json']));assert.equal((await fs.stat(command.path,{bigint:true})).mtimeNs,before);
 });

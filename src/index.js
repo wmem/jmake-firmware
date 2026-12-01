@@ -39,6 +39,9 @@ export async function execute(operation,config,ctx) {
   try {
    const keys=['input','old','new'].filter(key=>resolved[key]&&resolved[key]===resolved.output);
    if(keys.length) {
+    // Read only committed input: managed() recovers all pending output groups
+    // under the same reentrant lock before we snapshot this in-place source.
+    await ctx.managed([],{owner:'firmware-input-recovery',signal:ctx.signal});
     const prefix='.jmake-firmware-input-'+createHash('sha256').update(resolved.output).digest('hex').slice(0,16)+'-';
     for(const name of await fs.readdir(path.dirname(resolved.output)))if(name.startsWith(prefix)&&name.endsWith('.tmp'))await fs.rm(path.join(path.dirname(resolved.output),name),{force:true});
     const snapshot=path.join(path.dirname(resolved.output),prefix+randomUUID()+'.tmp');await fs.writeFile(snapshot,await fs.readFile(resolved.output),{flag:'wx'});snapshots.push(snapshot);for(const key of keys)resolved[key]=snapshot;

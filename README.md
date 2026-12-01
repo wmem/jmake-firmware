@@ -69,7 +69,7 @@ export default async ({use, target, task}) => {
 
 `firmwareRule(operation, config, {projectDir})` returns a standard Rule. Named factories are `runHeaderRule`, `upgradeRule`, `diffRule` and `productRule`. Inputs include actual input and implementation files. The final package is the real declared output with `preserveOnFailure: true`; no release file escapes Core ownership or clean. Multiple consumers reference one shared Rule. Profiles normally use their own target directories. Two Rules producing one file remain an error.
 
-Rule inputs and outputs must differ. The explicit file API supports deliberate in-place transformation: it takes a unique input snapshot while holding the project lock, runs a normal Rule against that snapshot, then cleans it. It does not remove ordinary Rule inputs to hide self cycles or permit two active producers.
+Rule inputs and outputs must differ. The explicit file API supports deliberate in-place transformation of an unowned file or a file already owned by that API. It first runs an empty public managed request to recover pending output groups while holding the project lock, then takes a unique committed input snapshot, runs a normal Rule against that snapshot, and cleans it. A file still claimed by a different producer is rejected before replacement; use a distinct output for a downstream transform. It does not remove ordinary Rule inputs to hide self cycles or permit two active producers.
 
 ## Byte APIs and wire format
 
