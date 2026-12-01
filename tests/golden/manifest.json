@@ -1,0 +1,103 @@
+{
+  "source": "x-firmware v0.2.0",
+  "commit": "d9e85852833845c8d4da2a72903c431e346bbe18",
+  "generator": "tests/generate-golden.lua against extracted tag (read-only source)",
+  "files": {
+    "algorithm-input.bin": {
+      "bytes": 24576,
+      "sha256": "4ef12d5a36adbf9f6f349b58d026c46c5ce4ded0b83ac36cd0723fc276865cff"
+    },
+    "algorithm-new.bin": {
+      "bytes": 7999,
+      "sha256": "017b0667462ec7203126b7669d5424c9ab660debd85f81af6191b1bcb0722916"
+    },
+    "algorithm-old.bin": {
+      "bytes": 8192,
+      "sha256": "016fd922d23b60ed07d1f93ea1cf534b2418fa3feeda86296fc261fd40ffe1be"
+    },
+    "algorithm.patch": {
+      "bytes": 8047,
+      "sha256": "895617bfb1a0db35d10225fdce2b5a18bd457385d5a243e7d95554bf6cb44f96"
+    },
+    "diff-lz4.bin": {
+      "bytes": 229,
+      "sha256": "b3df664cb085a351af79b1ad12902bd30e25715566be77c27f702a8a6dfe884e"
+    },
+    "diff-none.bin": {
+      "bytes": 9291,
+      "sha256": "24978e945ade20a8da2945d7caf6b9384606531f26ed4a9536b94e4ae6d56e12"
+    },
+    "header-diff.bin": {
+      "bytes": 88,
+      "sha256": "ffc9adc37e090e9dc50645ad00ab580dece653e6e97cb68a2e7fd2c4943b4542"
+    },
+    "header-encrypt.bin": {
+      "bytes": 28,
+      "sha256": "e384b7835a8860124c59b04b7ed223139ce7c34782b0953243ba5a7837982cf9"
+    },
+    "header-run.bin": {
+      "bytes": 60,
+      "sha256": "955ac6a4167793ec931a9c2ffd31364418628e833e921331332db66bb72e1ecb"
+    },
+    "header-upgrade.bin": {
+      "bytes": 80,
+      "sha256": "b25021179bd87f93986702d835aba8e61a4222c69110c4543b4aed69727c0400"
+    },
+    "lz4-0.bin": {
+      "bytes": 24674,
+      "sha256": "63881bfb90e424469547045f0d658e1b4f5265d5125311cb071d33d743cbbd25"
+    },
+    "lz4-1.bin": {
+      "bytes": 24674,
+      "sha256": "63881bfb90e424469547045f0d658e1b4f5265d5125311cb071d33d743cbbd25"
+    },
+    "lz4-1000.bin": {
+      "bytes": 24674,
+      "sha256": "63881bfb90e424469547045f0d658e1b4f5265d5125311cb071d33d743cbbd25"
+    },
+    "lz4-16384.bin": {
+      "bytes": 8299,
+      "sha256": "61829d09bfb71c87d880814c28eb22137fee9642272b0bda51d2ccd6eeda38de"
+    },
+    "lz4-256.bin": {
+      "bytes": 24674,
+      "sha256": "63881bfb90e424469547045f0d658e1b4f5265d5125311cb071d33d743cbbd25"
+    },
+    "lz4-32768.bin": {
+      "bytes": 8299,
+      "sha256": "61829d09bfb71c87d880814c28eb22137fee9642272b0bda51d2ccd6eeda38de"
+    },
+    "lz4-65535.bin": {
+      "bytes": 8299,
+      "sha256": "61829d09bfb71c87d880814c28eb22137fee9642272b0bda51d2ccd6eeda38de"
+    },
+    "new.bin": {
+      "bytes": 9155,
+      "sha256": "8d6b29063c65f9ddd429994c7d7640e1d1002aba69f94c286ba97c6517fcb83c"
+    },
+    "new.raw": {
+      "bytes": 9155,
+      "sha256": "1e595236cac7043a097add444d8270c2824d2bd24c0bd71fc70ba0247e08c0b5"
+    },
+    "old.bin": {
+      "bytes": 9344,
+      "sha256": "22236d99dd873b71a915365856bae9a08b9001bc1c79c0caee559ee305cd6608"
+    },
+    "old.raw": {
+      "bytes": 9344,
+      "sha256": "e1cdf71fb4abf5b6521c85591ea40a01b048ebe587ab2717f892d7e5ef8b5a67"
+    },
+    "product.bin": {
+      "bytes": 42,
+      "sha256": "e522803e3ea0c073a98b7a9085d43329a677277e7e1ded6a62b24e13413eb320"
+    },
+    "upgrade-lz4.bin": {
+      "bytes": 8196,
+      "sha256": "e8118fc39bda3a3f4c83ed8c24bf9452257caea5ebce0a6b5e30d36755df1100"
+    },
+    "upgrade-none.bin": {
+      "bytes": 9235,
+      "sha256": "62a1934984cab037c102a8038b3f0f5db0a148b662bd125d541a4bbf3a4f1f39"
+    }
+  }
+}

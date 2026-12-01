@@ -1,14 +1,19 @@
 {
   "name": "jmake-firmware",
   "version": "0.1.0-dev.1",
+  "description": "Boot/APP firmware protocol and safe Jmake file generation",
+  "license": "MIT",
   "type": "module",
-  "exports": "./dist/index.js",
+  "exports": "./src/index.js",
   "files": [
-    "dist",
+    "src",
     "native",
+    "licenses",
     "LICENSE",
+    "THIRD_PARTY.md",
     "README.md"
   ],
+  "scripts": {"test": "node --test --test-concurrency=1 tests/*.test.mjs"},
   "engines": {
     "node": ">=24"
   }
