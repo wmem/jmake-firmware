@@ -4,13 +4,13 @@ Jmake 的固件包工具：生成 APP 运行头、RAW/LZ4 升级包、差分包�
 
 ## 快速配置
 
-先安装 [Jmake CLI](https://github.com/wmem/jmake-core#readme)。下面的 `install.modules` 配置适用于 npm 包发布后。要直接从 Git 安装，把版本值 `'0.1.1'` 换成 `'git+ssh://git@github.com/wmem/jmake-firmware.git'`。Git 安装需要有权读取仓库的 SSH 密钥，可在 URL 后加 `#<提交号>` 固定版本。已有本地发行包时，也可将来源设为 tgz 的绝对路径。
+先安装 [Jmake CLI](https://github.com/wmem/jmake#readme)。下面的 `install.modules` 配置适用于 npm 包发布后。要直接从 Git 安装，把版本值 `'0.1.2'` 换成 `'git+ssh://git@github.com/wmem/jmake-firmware.git'`。Git 安装需要有权读取仓库的 SSH 密钥，可在 URL 后加 `#<提交号>` 固定版本。已有本地发行包时，也可将来源设为 tgz 的绝对路径。
 
 在工程 `jmake.js` 声明安装来源。下面以检查已有升级包为例。
 
 ```js
 export const install = {
-  modules: {'@wmem/jmake-firmware': '0.1.1'}
+  modules: {'@wmem/jmake-firmware': '0.1.2'}
 }
 export default () => {}
 ```
@@ -53,7 +53,7 @@ jmake firmware inspect diff.bin --old old-app.bin --json
 
 从[使用入口](docs/usage/index.md)查任务；维护源码按[任务路由](docs/agent/routes.md)定位实现和定点测试。`npm test` 使用包内黄金数据和 C 参考实现，需要 Jmake、GCC/ARM 工具链及独立 liblz4；Core 默认取相邻 `jmake` 仓，也可用 `JMAKE_ROOT` 指定。默认回归不读取 MCU 工程、外部 Boot 源树或旧工具源码。当前已有证据在 `evidence/`，文档质量检查在 `docs/quality/`，新版离线手册在 `docs/preview/index.html`。
 
-已验证的 Boot 需要 **64 字节 upgrade header**；未提供生产样本的其它产品或部署版本不在验证范围。版本 0.1.1；MIT/BSD 声明见 `LICENSE`、`docs/legal/third-party.md`。
+已验证的 Boot 需要 **64 字节 upgrade header**；未提供生产样本的其它产品或部署版本不在验证范围。版本 0.1.2；MIT/BSD 声明见 `LICENSE`、`docs/legal/third-party.md`。
 
 维护任务从[任务路线](docs/agent/routes.md)进入；仓库约定和使用文档均归入 docs/。
 

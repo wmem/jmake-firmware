@@ -1,6 +1,6 @@
 {
   "name": "@wmem/jmake-firmware",
-  "version": "0.1.1",
+  "version": "0.1.2",
   "description": "Boot/APP firmware protocol and safe Jmake file generation",
   "license": "MIT",
   "type": "module",
