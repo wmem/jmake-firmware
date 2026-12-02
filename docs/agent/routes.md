@@ -12,8 +12,8 @@
 | 失败保旧、SIGKILL、所有权 | [恢复](../usage/recovery.md) | `src/files.js`、`src/index.js` | `tests/flow.test.mjs`（FW4） |
 | 包/头/许可与已安装 worker | [README](../../README.md) | `native/include`、`licenses` | `tests/pack.test.mjs` |
 
-定点验证按任务选择 `node --test tests/flow.test.mjs` 或 `tests/protocol.test.mjs`；它们需要真实 Core/Boot/工具链，先读测试环境，不为文档改动执行。文档只跑 `python3 docs/quality/check.py`、`edoc validate`、`edoc build --workers 2`。不改旧源、不重生 golden 或封存发行件。
+定点验证按任务选择 `node --test tests/flow.test.mjs` 或 `tests/protocol.test.mjs`；默认协议测试使用包内参考数据和工具链；真实 Core 集成执行 `npm run test:core-integration`，真实 Boot 对接另用显式 `BOOT_SOURCE` 执行 `npm run test:boot-integration`，参考实现重生成单独使用 `JMAKE_OLD_FIRMWARE` 和 `npm run test:reference-integration`。先读对应测试环境，不为文档改动执行。文档只跑 `python3 docs/quality/check.py`、`edoc validate`、`edoc build --workers 2`。不改旧源、不重生 golden 或封存发行件。
 
-完整工作区的 Core 当前参考为 `../jmake-core/docs/reference/core.md`，公开类型源码为 `../jmake-core/src/core/types.ts`；路径相对本插件仓根；Core与本插件各自生成独立预览。独立包不要求父工程目录存在。
+完整工作区的 Core 当前参考为 `../jmake/docs/reference/core.md`，公开类型源码为 `../jmake/src/core/types.ts`；路径相对本插件仓根；Core与本插件各自生成独立预览。独立包不要求父工程目录存在。
 
 {% /section %}

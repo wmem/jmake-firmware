@@ -4,7 +4,6 @@ import fs from 'node:fs/promises';
 import path from 'node:path';
 import {fileURLToPath} from 'node:url';
 import {spawn} from 'node:child_process';
-import {createHash} from 'node:crypto';
 import * as f from '../src/index.js';
 const root=path.resolve(fileURLToPath(new URL('../',import.meta.url))),scratch=path.join(root,'evidence/scratch/protocol'),gold=path.join(root,'tests/golden'),reference=path.join(scratch,'reference');
 const golden=name=>fs.readFile(path.join(gold,name));
@@ -60,11 +59,4 @@ test('FW3 complete bsdiff matches golden and independently restores 26 vectors w
  for(let i=0;i<cases.length;i++) {const [before,after]=cases[i],patch=f.diffBsdiff(before,after);assert.deepEqual(f.patchBsdiff(before,patch,after.length),after);const oldfile=path.join(scratch,'old'),newfile=path.join(scratch,'new'),patchfile=path.join(scratch,'patch'),restored=path.join(scratch,'restored'),cpatch=path.join(scratch,'cpatch');await fs.writeFile(oldfile,before);await fs.writeFile(newfile,after);await fs.writeFile(patchfile,patch);success(await exec(reference,['patch',oldfile,patchfile,restored,String(after.length)]));assert.deepEqual(await fs.readFile(restored),after);success(await exec(reference,['diff',oldfile,newfile,cpatch]));assert.deepEqual(f.patchBsdiff(before,await fs.readFile(cpatch),after.length),after)}
  const large=Buffer.from(random(1024).toString('hex').repeat(256),'hex'),changed=Buffer.concat([large.subarray(0,100000),random(1000),large.subarray(101000),Buffer.from('TAIL')]);const patch=f.diffBsdiff(large,changed);assert.deepEqual(f.patchBsdiff(large,patch,changed.length),changed);
  assert.throws(()=>f.patchBsdiff(old,Buffer.alloc(8),10));assert.throws(()=>f.patchBsdiff(old,Buffer.concat([f.offtout(-1),f.offtout(0),f.offtout(0)]),10));assert.throws(()=>f.offtout(Number.MAX_SAFE_INTEGER+1));await fs.writeFile(path.join(root,'evidence/bsdiff-size.json'),JSON.stringify({vectors:cases.length,largeBytes:large.length,patchBytes:patch.length,lz4PatchBytes:f.compressLz4(patch).length},null,2));
-});
-
-test('FW2 actual selected Boot C compiles host/ARM and installs new JS RAW/LZ4/diff bytes',async()=>{
- const boot=process.env.BOOT_SOURCE??'/home/mem/work/project/kunyi/ky3134-sdio-bringup/dependencies/mcu/gd32-provider.EQourA89/mcu_boot';const common=path.join(boot,'src/common'),include=['-I',f.includeDir,...['boot','codec','flash'].flatMap(name=>['-I',path.join(common,name)])],sources=['boot','codec','flash'].map(name=>path.join(common,name,name+'.c')),binary=path.join(scratch,'actual-boot');
- success(await exec('cc',['-std=c11','-Wall','-Wextra','-Werror','-O2',...include,...sources,'tests/reference/boot_consumer.c','-o',binary]));success(await exec('arm-none-eabi-gcc',['-std=c11','-Wall','-Wextra','-Werror','-mcpu=cortex-m4','-mthumb',...include,'-c',sources[0],'-o',path.join(scratch,'actual-boot-arm.o')]));
- const next=await golden('new.bin'),old=await golden('old.bin');for(const [name,bytes] of [['raw',f.makeUpgradeImage(next)],['lz4',f.makeUpgradeImage(next,{compression:'lz4'})],['diff',f.makeDiffImage(old,next)]]){const filename=path.join(scratch,'boot-'+name);await fs.writeFile(filename,bytes);success(await exec(binary,[path.join(gold,'old.bin'),filename,path.join(gold,'new.bin')]))}
- const sourceBytes=await fs.readFile(sources[0]);await fs.writeFile(path.join(root,'evidence/boot-source.json'),JSON.stringify({path:sources[0],sha256:createHash('sha256').update(sourceBytes).digest('hex'),upgradeSize:64,typeArgOffset:40,sourceCommit:'x-firmware v0.2.0 d9e85852833845c8d4da2a72903c431e346bbe18',runs:['RAW','LZ4','LZ4 outer diff'],noHardware:true},null,2));
 });

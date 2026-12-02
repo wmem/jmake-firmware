@@ -5,7 +5,7 @@ import path from 'node:path';
 import {fileURLToPath} from 'node:url';
 import {spawn} from 'node:child_process';
 import * as f from '../src/index.js';
-const root=path.resolve(fileURLToPath(new URL('../',import.meta.url))),jmake=process.env.JMAKE_ROOT??path.resolve(root,'../jmake-core'),cli=path.join(jmake,'bin/jmake.mjs'),base=path.join(root,'evidence/scratch');
+const root=path.resolve(fileURLToPath(new URL('../',import.meta.url))),jmake=process.env.JMAKE_ROOT??path.resolve(root,'../jmake'),cli=path.join(jmake,'bin/jmake.mjs'),base=path.join(root,'evidence/scratch');
 await fs.mkdir(base,{recursive:true});
 const golden=name=>fs.readFile(path.join(root,'tests/golden',name));
 async function write(dir,file,bytes) {const output=path.join(dir,file);await fs.mkdir(path.dirname(output),{recursive:true});await fs.writeFile(output,bytes);return output}

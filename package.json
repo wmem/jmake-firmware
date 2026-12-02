@@ -15,7 +15,9 @@
   ],
   "scripts": {
     "test": "node --test --test-concurrency=1 tests/*.test.mjs",
-    "test:core-integration": "node --test --test-concurrency=1 tests/integration/core.test.mjs"
+    "test:core-integration": "node --test --test-concurrency=1 tests/integration/core.test.mjs",
+    "test:boot-integration": "node --test tests/integration/boot.test.mjs",
+    "test:reference-integration": "node --test tests/integration/reference.test.mjs"
   },
   "engines": {
     "node": ">=24"
