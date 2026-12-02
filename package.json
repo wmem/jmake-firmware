@@ -1,6 +1,6 @@
 {
   "name": "@wmem/jmake-firmware",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "Boot/APP firmware protocol and safe Jmake file generation",
   "license": "MIT",
   "type": "module",
@@ -14,7 +14,8 @@
     "docs"
   ],
   "scripts": {
-    "test": "node --test --test-concurrency=1 tests/*.test.mjs"
+    "test": "node --test --test-concurrency=1 tests/*.test.mjs",
+    "test:core-integration": "node --test --test-concurrency=1 tests/integration/core.test.mjs"
   },
   "engines": {
     "node": ">=24"
