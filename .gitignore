@@ -2,3 +2,20 @@ node_modules/
 .cache/
 evidence/scratch/
 *.tgz
+
+# Generated artifacts and acceptance archives stay outside product history.
+/evidence/
+/delivery/
+/release/
+/output/
+/docs/preview/
+/.edoc-build/
+/.cache/
+/node_modules/
+*.tgz
+*.bundle
+/integrations/vs-xtpl-js/artifacts/
+
+**/.jmake/
+**/.jmake-lock
+__pycache__/
