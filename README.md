@@ -59,6 +59,4 @@ jmake firmware inspect diff.bin --old old-app.bin --json
 
 与 Core 的集成测试在本仓运行 `npm run test:core-integration`，可用 `JMAKE_ROOT` 指定 Core 源码目录，默认使用相邻的 `jmake` 仓。
 
-真实 Boot 消费验证单独执行：`BOOT_SOURCE=/path/to/mcu_boot npm run test:boot-integration`。此命令编译指定 Boot 的 C 源码，验证宿主/ARM 编译和 RAW、LZ4、差分包安装；未提供 `BOOT_SOURCE` 时明确失败，不猜测外部工程路径。
-
-黄金数据的历史参考实现重生成验证独立执行：`JMAKE_OLD_FIRMWARE=/path/to/reference npm run test:reference-integration`，需要 Xmake；普通测试和 Core 集成测试只使用包内已固定的黄金数据。
+Boot 消费回归使用仓库内的固定 C 参考副本，已包含在 `npm test`；单独执行使用 `npm run test:boot`。测试编译 Boot、codec、Flash 三个 C 单元，验证宿主模拟 Flash 中的 RAW、LZ4、差分包安装，并进行 ARM 编译和可重定位链接。源码及来源记录见 [Boot 参考副本](tests/reference/boot/README.md)，无需提供 MCU 或外部 Boot 源树。

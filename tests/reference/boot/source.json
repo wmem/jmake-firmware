@@ -1,0 +1,21 @@
+{
+  "format": 1,
+  "repository": "git@gitlab.kunyi.local:mcu-dev/mcu_boot.git",
+  "baseCommit": "86db87eb7898c67ceda670ab9f30674708b57bdf",
+  "providerRevision": 3,
+  "sourceKind": "原回归使用的固定提供者导出快照，包含提供者修订，不等同纯基提交",
+  "files": [
+    "boot/boot.c",
+    "boot/boot.h",
+    "codec/codec.c",
+    "codec/codec.h",
+    "flash/flash.c",
+    "flash/flash.h"
+  ],
+  "protocol": {
+    "source": "x-firmware",
+    "tag": "v0.2.0",
+    "commit": "d9e85852833845c8d4da2a72903c431e346bbe18"
+  },
+  "licenseDeclaration": "导出快照未附独立 LICENSE/COPYING；保留源文件现有注释，不追加新的许可证声明"
+}

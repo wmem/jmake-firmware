@@ -1,4 +1,4 @@
-/* Test adapter for the actual production Boot source, not a replacement codec. */
+/* 仓内 Boot 参考副本的 Flash 模型适配器，直接调用其安装和解码实现。 */
 #include "boot.h"
 #include <assert.h>
 #include <stdio.h>
