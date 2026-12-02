@@ -7,7 +7,7 @@ Jmake 的固件包工具：生成 APP 运行头、RAW/LZ4 升级包、差分包�
 先取得本包 tgz，并安装 Jmake。下面用本工作区真实发行目录；其它机器请改为自己已取得文件的绝对路径。
 
 ```sh
-export JMAKE_FIRMWARE_TGZ="$(realpath /home/mem/work/project/common/tools/jmake/work/release/final/jmake-firmware-0.1.0-dev.1.tgz)"
+export JMAKE_FIRMWARE_TGZ="$(realpath ../jmake-core/.cache/clean-release/jmake-firmware-0.1.0-dev.1.tgz)"
 test -f "$JMAKE_FIRMWARE_TGZ"
 ```
 
