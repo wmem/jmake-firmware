@@ -14,6 +14,6 @@
 
 定点验证按任务选择 `node --test tests/flow.test.mjs` 或 `tests/protocol.test.mjs`；它们需要真实 Core/Boot/工具链，先读测试环境，不为文档改动执行。文档只跑 `python3 docs/quality/check.py`、`edoc validate`、`edoc build --workers 2`。不改旧源、不重生 golden 或封存发行件。
 
-完整工作区的 Core 当前参考为 `../../docs/reference/core.md`，公开类型源码为 `../../src/core/types.ts`；联合预览从 Jmake 的 API 入口查阅。独立包不要求父工程目录存在。
+完整工作区的 Core 当前参考为 `../jmake-core/docs/reference/core.md`，公开类型源码为 `../jmake-core/src/core/types.ts`；路径相对本插件仓根；Core与本插件各自生成独立预览。独立包不要求父工程目录存在。
 
 {% /section %}
