@@ -2,7 +2,7 @@
 
 The firmware wire layouts, CRC32, LZ4 raw block algorithm and the JavaScript port of the suffix-array bsdiff implementation derive from x-firmware **v0.2.0**, commit `d9e85852833845c8d4da2a72903c431e346bbe18`, under its MIT license. The original repository is used read only. The copied C protocol headers retain their source comments and identifiers because those structures are consumed by existing Boot/APP programs.
 
-The bsdiff matching/scoring/overlap algorithm and independent reference C bsdiff/bspatch originate from Colin Percival and Matthew Endsley, fixed upstream revision `b817e9491cf7b8699c8462ef9e2657ca4ccd7667`. Their BSD-2-Clause license is preserved in [licenses/bsdiff.txt](licenses/bsdiff.txt) and the reference source headers. Runtime packaging uses JavaScript and does not compile or invoke the C reference programs or bzip2.
+The bsdiff matching/scoring/overlap algorithm and independent reference C bsdiff/bspatch originate from Colin Percival and Matthew Endsley, fixed upstream revision `b817e9491cf7b8699c8462ef9e2657ca4ccd7667`. Their BSD-2-Clause license is preserved in [licenses/bsdiff.txt](../../licenses/bsdiff.txt) and the reference source headers. Runtime packaging uses JavaScript and does not compile or invoke the C reference programs or bzip2.
 
 LZ4 uses the standard raw block layout. Independent tests use the already installed liblz4 through Python ctypes; liblz4 is not a package runtime dependency. No new encryption algorithm is implied by the retained legacy `encrypt` header name: algorithm 0 is LZ4 compression of an inner diff or upgrade packet.
 

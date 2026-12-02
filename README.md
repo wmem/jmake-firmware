@@ -45,4 +45,6 @@ jmake firmware inspect diff.bin --old old-app.bin --json
 
 从[使用入口](docs/usage/index.md)查任务；维护源码按[任务路由](docs/agent/routes.md)定位实现和定点测试。`npm test` 需要 Jmake、GCC/ARM 工具链、独立 liblz4 和实际 Boot 源树，`JMAKE_ROOT`、`BOOT_SOURCE` 可指定真实位置。当前已有证据在 `evidence/`，文档质量检查在 `docs/quality/`，新版离线手册在 `docs/preview/index.html`。
 
-已验证的 Boot 需要 **64 字节 upgrade header**；未提供生产样本的其它产品或部署版本不在验证范围。版本 0.1.0-dev.1；MIT/BSD 声明见 `LICENSE`、`THIRD_PARTY.md`。
+已验证的 Boot 需要 **64 字节 upgrade header**；未提供生产样本的其它产品或部署版本不在验证范围。版本 0.1.0-dev.1；MIT/BSD 声明见 `LICENSE`、`docs/legal/third-party.md`。
+
+维护任务从[任务路线](docs/agent/routes.md)进入；仓库约定和使用文档均归入 docs/。

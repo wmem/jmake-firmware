@@ -10,10 +10,12 @@
     "native",
     "licenses",
     "LICENSE",
-    "THIRD_PARTY.md",
-    "README.md"
+    "README.md",
+    "docs"
   ],
-  "scripts": {"test": "node --test --test-concurrency=1 tests/*.test.mjs"},
+  "scripts": {
+    "test": "node --test --test-concurrency=1 tests/*.test.mjs"
+  },
   "engines": {
     "node": ">=24"
   }
