@@ -1,6 +1,6 @@
 {
-  "name": "jmake-firmware",
-  "version": "0.1.0-dev.1",
+  "name": "@wmem/jmake-firmware",
+  "version": "0.1.0",
   "description": "Boot/APP firmware protocol and safe Jmake file generation",
   "license": "MIT",
   "type": "module",
@@ -18,5 +18,13 @@
   },
   "engines": {
     "node": ">=24"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+ssh://git@github.com/wmem/jmake-firmware.git"
+  },
+  "publishConfig": {
+    "registry": "https://registry.npmjs.org/",
+    "access": "public"
   }
 }

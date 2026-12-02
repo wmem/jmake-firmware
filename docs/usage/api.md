@@ -43,7 +43,7 @@ jmake firmware inspect build/release/upgrade.bin --json
 
 ```js
 export default async ({use, target, task}) => {
-  const fw = await use('jmake-firmware')
+  const fw = await use('@wmem/jmake-firmware')
   target('upgrade', {
     deps: ['app'],
     resolve(ctx) {

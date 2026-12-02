@@ -16,11 +16,11 @@ const success=result=>{assert.equal(result.code,0,JSON.stringify(result));return
 async function fixture(extra='') {
  const dir=await fs.mkdtemp(path.join(base,"flow 中文 '$-"));await write(dir,'package.json','{"type":"module"}');await write(dir,'app.bin',await golden('old.bin'));await write(dir,'raw.bin',await golden('new.raw'));
  await write(dir,'jmake.js',`import fs from 'node:fs';import {fileURLToPath} from 'node:url';const project=fileURLToPath(new URL('.',import.meta.url));
- export const install={modules:{'jmake-firmware':${JSON.stringify('file:'+root)}}};
+ export const install={modules:{'@wmem/jmake-firmware':${JSON.stringify('file:'+root)}}};
  export const firmware={jobs:{release:{operation:'upgrade',input:'app.bin',output:'build/release/fw.bin',compression:'lz4',jobs:2}}};
  export const beforeBuild=ctx=>{if(fs.existsSync(project+'check-old')){const bytes=fs.readFileSync(project+'build/package/base/fw.bin');if(!bytes.equals(fs.readFileSync(project+'last-good')))throw new Error('beforeBuild observed un-restored final package')}fs.appendFileSync(project+'events','before\\n')};
  export const afterBuild=ctx=>fs.appendFileSync(project+'events','after\\n');
- export default async ({use,target,task,rule})=>{const fw=await use('jmake-firmware');
+ export default async ({use,target,task,rule})=>{const fw=await use('@wmem/jmake-firmware');
  target('package',{profiles:{raw:{},packed:{}},resolve(ctx){const r=fw.upgradeRule({input:'app.bin',output:ctx.paths.targetDir+'/fw.bin',compression:ctx.profile==='raw'?'raw':'lz4'},{projectDir:project});return {outputs:r.outputs,artifacts:{primary:r.outputs[0]},rules:[r]}}});
  target('marker',{default:false,outputs:['build/marker'],rules:[{outputs:['build/marker'],command:[process.execPath,'-e',"require('fs').writeFileSync('build/marker','ok')"]}]});
  task('api',ctx=>fw.makeUpgrade({input:'app.bin',output:'build/api/fw.bin',compression:'lz4',jobs:2},ctx));
