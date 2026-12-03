@@ -22,13 +22,13 @@ export default () => {}
 | 操作 | 用途 |
 | --- | --- |
 | `app` | 在 APP 镜像的预留位置填写运行头。 |
-| `upgrade` | 将 APP 制成完整升级包，可选 RAW 或 LZ4 压缩。 |
-| `diff` | 根据新旧 APP 生成差分升级包。 |
+| `upgrade` | 将 APP 制成完整升级包，默认 RAW，可选 LZ4。 |
+| `diff` | 根据新旧 APP 生成差分升级包，默认外层 LZ4。 |
 | `inspect` | 只读识别并校验 APP 镜像、升级包、差分包或产品信息文件。 |
 | `product` | 将产品信息键值对写成二进制文件。 |
-| `header` | 为已有载荷添加指定类型的包头。 |
-| `compress` | 单独对文件做 LZ4 压缩。 |
-| `bsdiff` | 生成两个文件之间的二进制补丁。 |
+| `header` | 为已有载荷添加 upgrade/diff/encrypt 类型的包头。 |
+| `compress` | 单独对文件做 LZ4 raw block 压缩。 |
+| `bsdiff` | 生成两个文件之间的原始二进制补丁。 |
 
 例如，检查已生成的升级包，或用旧版 APP 验证差分包：
 
@@ -42,6 +42,12 @@ jmake firmware inspect diff.bin --old old-app.bin --json
 ## API 与限制
 
 `await use('@wmem/jmake-firmware')` 提供文件 API、Rule 工厂和纯字节函数。文件 API 接收 `(config, ctx)`；Rule 由正常 Core 构建执行，真实最终包是受管 output，可由 `jmake clean` 清理。只有显式 Task 调用 `ctx.build` 才启动完整构建请求。
+
+| 调用目的 | 直接阅读 |
+| --- | --- |
+| 配置命令或 Task、接入构建图 | [命令、文件 API 和 Rule](docs/usage/api.md) |
+| 在普通 Node 程序中处理字节、CRC、压缩或补丁 | [纯字节 API 的签名与返回值](docs/usage/bytes.md) |
+| 与 Boot 对接二进制字段 | [线格式与字段](docs/usage/format.md) |
 
 [线格式参考](docs/usage/format.md)给出头大小、字段偏移、CRC、LZ4 与 bsdiff 约定；[失败恢复](docs/usage/recovery.md)说明旧有效包如何保留及何时恢复。同一路径的多个生产者会报冲突；Rule 输入和输出必须不同，原地转换只由显式文件 API 支持。
 

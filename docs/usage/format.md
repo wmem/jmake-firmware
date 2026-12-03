@@ -15,6 +15,17 @@
 
 头 CRC 从 12 字节 magic 前缀之后算到可变头尾。平台字段长度包含最终 NUL；identifier 固定占 16 字节，最多 15 个 UTF-8 字节。平台列表由非空项以分号连接。填运行头只改变预留区域，并检查 APP 大小、地址对齐和 Thumb reset vector。
 
+`encodeHeader(kind, info)` 的 info 使用下面的字段名。公共前缀依次是 magic、头 CRC、头总长度，各为 uint32；表中数字字段从偏移 12 开始依次排列。
+
+| kind | info 中按顺序排列的 uint32 字段 | 后续字段 |
+| --- | --- | --- |
+| `run` | version、addr、size | identifier、platform |
+| `upgrade` | addr、size、crc、version、dat_size、dat_crc、dat_type、type_arg | identifier、platform |
+| `diff` | src_addr、src_size、src_crc、src_version、dst_addr、dst_size、dst_crc、dst_version、dat_size、dat_crc | identifier、platform |
+| `encrypt` | src_size、dat_size、dat_crc、dat_crypto | 无平台字段 |
+
+有平台字段时，数字字段后接 16 字节 identifier、4 字节 platform 长度和带 NUL 的 platform 字符串。fixedSize 不包含这段可变字符串长度。`decodeHeader` 返回上述字段及 `kind`、`magic:{flag,size,crc32}`；有平台字段时另有 platform_len。镜像级函数会从输入自动计算部分大小和 CRC，不要求使用者手填所有线字段。
+
 ## RAW、LZ4 与旧 encrypt 类型
 
 RAW upgrade 为 `dat_type=0/type_arg=0`。LZ4 使用标准 raw block、`dat_type=1`；`maxDistance` 是 0..65535 的距离承诺，与镜像大小无关，0 表示只输出 literal。未知算法、低报距离、错误长度、缺 NUL、坏 CRC 与无效嵌套均拒绝。

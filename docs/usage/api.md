@@ -39,6 +39,23 @@ jmake firmware inspect build/release/upgrade.bin --json
 
 `execute(operation, config, ctx)` 分派 `app/upgrade/diff/header/product/compress/bsdiff/inspect`。写文件成功结果含 `graph`；失败 reject，不提供成功文件结果。可选 `config.options` 保存操作参数，直接字段优先。`jobs` 控制本次文件 API 请求的 Ninja 并行度。
 
+### 常用配置与结果
+
+所有写操作都要求 `output`，单输入操作要求 `input`，diff/bsdiff 要求 `old` 和 `new`。文件路径按工程根解释，最终输出必须位于 Core 的 buildRoot；普通 Node 程序没有 Jmake Context 时使用[纯字节 API](bytes.md)。
+
+| 参数 | 类型、默认值和适用范围 |
+| --- | --- |
+| `info` | app 必填 `{version, addr, identifier, platform}`；upgrade/diff 可覆盖 identifier/platform；header 要求 kind 及其[线字段](format.md) |
+| `headerOffset` | 可选的非负整数，按字节计，必须 1 KiB 对齐；省略时寻找唯一运行头 |
+| `headerCapacity` | app 必填，运行头预留字节数；至少 45、必须容下实际头和字符串，且不能超出镜像 |
+| `compression` | raw/none/lz4；upgrade 默认 raw，diff 默认 lz4 |
+| `maxDistance` | LZ4 距离限制，整数 0..65535，默认 65535；0 仅输出 literal |
+| `oldOptions/newOptions` | diff 的新旧 APP 定位选项，例如 `{headerOffset:1024}`；纯字节 API 对应 `options.old/new` |
+| `values` | product 必填的字符串键值映射 |
+| `jobs` | 可选正整数，只控制文件 API 发起的 Ninja 请求；普通 Rule 的并发由外层 build 决定 |
+
+检查结果是普通对象，不是镜像字节。它包含 `kind`、`size`，并按格式提供 `header`、`headerOffset`、`values` 或嵌套 `inner`；检查文件时还有 `path`。差分包无基线时返回 `baselineRequired:true`；完整还原验证成功时才有 `restoredCrcValid:true`。压缩和原始补丁结果提供源/目标大小及 CRC。写 API 在这些元数据之外附带本次 `graph`，不把旧文件存在当成功。
+
 ## 普通 Rule
 
 ```js
@@ -67,6 +84,6 @@ Rule 输入输出不可相同。文件 API 可显式原地转换无主文件或�
 
 ## 纯字节接口
 
-以下接受 Buffer/Uint8Array、返回 Buffer，不需要 Context：`fillRunImage/makeUpgradeImage/makeDiffImage/addHeaderImage/applyDiffImage`、`compressLz4/decompressLz4`、`diffBsdiff/patchBsdiff`、`encodeHeader/decodeHeader/encodeProduct/decodeProduct`、`crc32/crcUpdate/crcFinish`、`u32/readU32`、`layout/locateRun/inspectBytes/unwrap`。公开 `includeDir` 返回同版本 C 头目录。偏移均从 0 起；[线格式](format.md)是字段查询入口。
+纯字节函数不读写文件，也不需要 Context。编码、压缩和补丁函数通常返回 Buffer，CRC 和整数解码返回 number，头解析与检查返回对象；完整签名和默认值见[纯字节 API](bytes.md)。公开 `includeDir` 是同版本 C 头文件目录的字符串路径。
 
 {% /section %}
